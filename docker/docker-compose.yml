@@ -1,0 +1,30 @@
+version: '3'
+services:
+  todoback:
+    image: todobackend  # Nome da imagem do backend criada no requisito 10.
+    ports:
+      - "3001:3001"
+    networks:
+      - todonet
+
+  todofront:
+    image: todofrontend  # Nome da imagem do frontend criada no requisito 9.
+    ports:
+      - "3000:3000"
+    environment:
+      - REACT_APP_API_HOST=todoback
+    networks:
+      - todonet
+
+  todotests:
+    image: todotests  # Nome da imagem do tests criada no requisito 11.
+    environment:
+      - FRONT_HOST=todofront
+    depends_on:
+      - todofront
+      - todoback
+    networks:
+      - todonet
+
+networks:
+  todonet:
